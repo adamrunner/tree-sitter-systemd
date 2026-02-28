@@ -1,0 +1,19 @@
+[Unit]
+Description=OpenSSH Daemon
+After=network.target sshd-keygen.target
+Wants=sshd-keygen.target
+
+[Service]
+Type=notify
+EnvironmentFile=-/etc/sysconfig/sshd
+ExecStart=/usr/sbin/sshd -D $OPTIONS
+ExecReload=/bin/kill -HUP $MAINPID
+KillMode=process
+Restart=on-failure
+RestartSec=42s
+PrivateTmp=yes
+NoNewPrivileges=true
+MemoryMax=512MiB
+
+[Install]
+WantedBy=multi-user.target

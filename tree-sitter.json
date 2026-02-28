@@ -1,0 +1,36 @@
+{
+  "grammars": [
+    {
+      "name": "systemd",
+      "camelCase": false,
+      "scope": "source.systemd",
+      "path": ".",
+      "file-types": [
+        "service",
+        "socket",
+        "timer",
+        "target",
+        "mount",
+        "automount",
+        "swap",
+        "path",
+        "device",
+        "scope",
+        "slice"
+      ]
+    }
+  ],
+  "metadata": {
+    "version": "1.0.0",
+    "license": "MIT",
+    "description": "Tree-sitter grammar for systemd unit files",
+    "authors": [
+      {
+        "name": "Adam Runner"
+      }
+    ],
+    "links": {
+      "repository": "https://github.com/adamrunner/tree-sitter-systemd"
+    }
+  }
+}
